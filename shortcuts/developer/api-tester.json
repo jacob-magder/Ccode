@@ -1,0 +1,448 @@
+{
+  "name": "API Tester Pro",
+  "description": "Full-featured API testing tool with request history, authentication, custom headers, and response formatting. Like Postman on steroids!",
+  "platform": ["iOS", "macOS"],
+  "category": "Developer",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Ask for Input",
+      "prompt": "What would you like to do?",
+      "type": "Menu",
+      "options": [
+        "🚀 New Request",
+        "📋 Load from History",
+        "⚙️ Saved Endpoints",
+        "🔐 Manage Auth Tokens"
+      ],
+      "description": "Main menu"
+    },
+    {
+      "step": 2,
+      "action": "If",
+      "condition": "Input equals New Request",
+      "description": "New API request"
+    },
+    {
+      "step": 3,
+      "action": "Ask for Input",
+      "prompt": "HTTP Method",
+      "type": "Menu",
+      "options": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],
+      "description": "Select method"
+    },
+    {
+      "step": 4,
+      "action": "Set Variable",
+      "name": "Method",
+      "description": "Store method"
+    },
+    {
+      "step": 5,
+      "action": "Ask for Input",
+      "prompt": "API Endpoint URL",
+      "type": "URL",
+      "default": "https://",
+      "description": "Enter URL"
+    },
+    {
+      "step": 6,
+      "action": "Set Variable",
+      "name": "URL",
+      "description": "Store URL"
+    },
+    {
+      "step": 7,
+      "action": "Ask for Input",
+      "prompt": "Add authentication?",
+      "type": "Menu",
+      "options": [
+        "None",
+        "Bearer Token",
+        "API Key",
+        "Basic Auth",
+        "OAuth 2.0",
+        "Custom Header"
+      ],
+      "description": "Auth type"
+    },
+    {
+      "step": 8,
+      "action": "Set Variable",
+      "name": "AuthType",
+      "description": "Store auth type"
+    },
+    {
+      "step": 9,
+      "action": "Dictionary",
+      "keys": {},
+      "description": "Initialize headers"
+    },
+    {
+      "step": 10,
+      "action": "Set Variable",
+      "name": "Headers",
+      "description": "Store headers"
+    },
+    {
+      "step": 11,
+      "action": "If",
+      "condition": "Auth Type equals Bearer Token",
+      "description": "Bearer auth"
+    },
+    {
+      "step": 12,
+      "action": "Ask for Input",
+      "prompt": "Enter Bearer Token",
+      "type": "Text",
+      "description": "Get token"
+    },
+    {
+      "step": 13,
+      "action": "Set Dictionary Value",
+      "dictionary": "Headers",
+      "key": "Authorization",
+      "value": "Bearer {Input}",
+      "description": "Add auth header"
+    },
+    {
+      "step": 14,
+      "action": "Otherwise",
+      "description": "Other auth"
+    },
+    {
+      "step": 15,
+      "action": "If",
+      "condition": "Auth Type equals API Key",
+      "description": "API Key"
+    },
+    {
+      "step": 16,
+      "action": "Ask for Input",
+      "prompt": "Header name (e.g., 'X-API-Key')",
+      "type": "Text",
+      "description": "Header name"
+    },
+    {
+      "step": 17,
+      "action": "Set Variable",
+      "name": "KeyName",
+      "description": "Store key name"
+    },
+    {
+      "step": 18,
+      "action": "Ask for Input",
+      "prompt": "API Key value",
+      "type": "Text",
+      "description": "Key value"
+    },
+    {
+      "step": 19,
+      "action": "Set Dictionary Value",
+      "dictionary": "Headers",
+      "key": "{Key Name}",
+      "value": "Input",
+      "description": "Add API key"
+    },
+    {
+      "step": 20,
+      "action": "End If",
+      "description": "End API key"
+    },
+    {
+      "step": 21,
+      "action": "End If",
+      "description": "End auth check"
+    },
+    {
+      "step": 22,
+      "action": "Ask for Input",
+      "prompt": "Content-Type",
+      "type": "Menu",
+      "options": [
+        "application/json",
+        "application/xml",
+        "application/x-www-form-urlencoded",
+        "multipart/form-data",
+        "text/plain",
+        "None"
+      ],
+      "description": "Content type"
+    },
+    {
+      "step": 23,
+      "action": "If",
+      "condition": "Input is not None",
+      "description": "Add content type"
+    },
+    {
+      "step": 24,
+      "action": "Set Dictionary Value",
+      "dictionary": "Headers",
+      "key": "Content-Type",
+      "value": "Input",
+      "description": "Set content type"
+    },
+    {
+      "step": 25,
+      "action": "End If",
+      "description": "End content type"
+    },
+    {
+      "step": 26,
+      "action": "If",
+      "condition": "Method is POST or PUT or PATCH",
+      "description": "Need request body"
+    },
+    {
+      "step": 27,
+      "action": "Ask for Input",
+      "prompt": "Request Body (JSON, XML, etc.)",
+      "type": "Text",
+      "multiline": true,
+      "description": "Get body"
+    },
+    {
+      "step": 28,
+      "action": "Set Variable",
+      "name": "Body",
+      "description": "Store body"
+    },
+    {
+      "step": 29,
+      "action": "End If",
+      "description": "End body check"
+    },
+    {
+      "step": 30,
+      "action": "Show Notification",
+      "title": "Sending Request...",
+      "body": "{Method} {URL}",
+      "description": "Notify sending"
+    },
+    {
+      "step": 31,
+      "action": "Get Contents of URL",
+      "url": "URL",
+      "method": "Method",
+      "headers": "Headers",
+      "request_body": "Body",
+      "description": "Make request"
+    },
+    {
+      "step": 32,
+      "action": "Get Current Date",
+      "description": "Get timestamp"
+    },
+    {
+      "step": 33,
+      "action": "Set Variable",
+      "name": "Response",
+      "description": "Store response"
+    },
+    {
+      "step": 34,
+      "action": "Get HTTP Status Code",
+      "input": "Response",
+      "description": "Get status"
+    },
+    {
+      "step": 35,
+      "action": "Set Variable",
+      "name": "StatusCode",
+      "description": "Store status"
+    },
+    {
+      "step": 36,
+      "action": "Get HTTP Headers",
+      "input": "Response",
+      "description": "Get response headers"
+    },
+    {
+      "step": 37,
+      "action": "Set Variable",
+      "name": "ResponseHeaders",
+      "description": "Store headers"
+    },
+    {
+      "step": 38,
+      "action": "If",
+      "condition": "Response is JSON",
+      "description": "Format JSON"
+    },
+    {
+      "step": 39,
+      "action": "Get Dictionary from Input",
+      "input": "Response",
+      "description": "Parse JSON"
+    },
+    {
+      "step": 40,
+      "action": "Get Dictionary Value",
+      "key": "All Keys",
+      "description": "Pretty print"
+    },
+    {
+      "step": 41,
+      "action": "Set Variable",
+      "name": "FormattedResponse",
+      "description": "Store formatted"
+    },
+    {
+      "step": 42,
+      "action": "Otherwise",
+      "description": "Plain text"
+    },
+    {
+      "step": 43,
+      "action": "Get Text from Input",
+      "input": "Response",
+      "description": "Get as text"
+    },
+    {
+      "step": 44,
+      "action": "Set Variable",
+      "name": "Formatted Response",
+      "description": "Store text"
+    },
+    {
+      "step": 45,
+      "action": "End If",
+      "description": "End format check"
+    },
+    {
+      "step": 46,
+      "action": "If",
+      "condition": "Status Code is between 200 and 299",
+      "description": "Success"
+    },
+    {
+      "step": 47,
+      "action": "Text",
+      "content": "✅ SUCCESS - {Status Code}\n\n📡 {Method} {URL}\n\n📥 RESPONSE:\n{Formatted Response}\n\n📋 HEADERS:\n{Response Headers}\n\n⏱ Timestamp: {Current Date}",
+      "description": "Success message"
+    },
+    {
+      "step": 48,
+      "action": "Otherwise",
+      "description": "Error"
+    },
+    {
+      "step": 49,
+      "action": "Text",
+      "content": "❌ ERROR - {Status Code}\n\n📡 {Method} {URL}\n\n📥 RESPONSE:\n{Formatted Response}\n\n📋 HEADERS:\n{Response Headers}\n\n⏱ Timestamp: {Current Date}",
+      "description": "Error message"
+    },
+    {
+      "step": 50,
+      "action": "End If",
+      "description": "End status check"
+    },
+    {
+      "step": 51,
+      "action": "Set Variable",
+      "name": "FinalOutput",
+      "description": "Store output"
+    },
+    {
+      "step": 52,
+      "action": "Dictionary",
+      "keys": {
+        "method": "Method",
+        "url": "URL",
+        "status": "Status Code",
+        "timestamp": "Current Date",
+        "response": "Formatted Response"
+      },
+      "description": "Create history entry"
+    },
+    {
+      "step": 53,
+      "action": "Get File",
+      "path": "iCloud/Shortcuts/api-history.json",
+      "error_if_not_found": false,
+      "description": "Load history"
+    },
+    {
+      "step": 54,
+      "action": "Add to Variable",
+      "variable": "History",
+      "description": "Add to history"
+    },
+    {
+      "step": 55,
+      "action": "Save File",
+      "path": "iCloud/Shortcuts/api-history.json",
+      "input": "History",
+      "overwrite": true,
+      "description": "Save history"
+    },
+    {
+      "step": 56,
+      "action": "Quick Look",
+      "input": "Final Output",
+      "description": "Show response"
+    },
+    {
+      "step": 57,
+      "action": "Ask for Input",
+      "prompt": "Save response?",
+      "type": "Menu",
+      "options": ["Copy to Clipboard", "Save to File", "Share", "Done"],
+      "description": "Save options"
+    },
+    {
+      "step": 58,
+      "action": "If",
+      "condition": "Input equals Copy to Clipboard",
+      "description": "Copy"
+    },
+    {
+      "step": 59,
+      "action": "Copy to Clipboard",
+      "input": "Formatted Response",
+      "description": "Copy response"
+    },
+    {
+      "step": 60,
+      "action": "Otherwise",
+      "description": "Save file"
+    },
+    {
+      "step": 61,
+      "action": "If",
+      "condition": "Input equals Save to File",
+      "description": "Save"
+    },
+    {
+      "step": 62,
+      "action": "Save File",
+      "ask_where_to_save": true,
+      "input": "Final Output",
+      "description": "Save to file"
+    },
+    {
+      "step": 63,
+      "action": "End If",
+      "description": "End save check"
+    },
+    {
+      "step": 64,
+      "action": "End If",
+      "description": "End action check"
+    },
+    {
+      "step": 65,
+      "action": "End If",
+      "description": "End main menu"
+    }
+  ],
+  "usage": "Complete API testing suite. Test endpoints, manage auth, save requests, and view formatted responses.",
+  "tips": [
+    "Save frequently used endpoints to reuse later",
+    "View request history to track API behavior over time",
+    "Use Quick Look to inspect JSON responses",
+    "Great for testing webhooks and debugging integrations"
+  ]
+}

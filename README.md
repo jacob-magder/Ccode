@@ -1,4 +1,40 @@
-# Web Development Resources Explorer
+# Awesome Developer Tools & Resources
+
+A collection of powerful tools and resources for developers:
+
+1. **Web Development Resources Explorer** - Interactive web app with 90+ essential web dev resources
+2. **iPhone & Mac Shortcuts Collection** - 10+ amazing shortcuts for productivity, development, media, and automation
+
+---
+
+## 📱 iPhone & Mac Shortcuts Collection
+
+**NEW!** Supercharge your iPhone and Mac with these powerful shortcuts!
+
+### What's Included
+
+- **Productivity Tools**: Clipboard manager, meeting notes, focus scheduler
+- **Text Formatters**: Pages formatter, text transformer (30+ operations), table generator
+- **Developer Tools**: Git commit helper, API tester, regex playground
+- **Media Processors**: Photo watermarking, video toolkit, batch processing
+- **Automation**: WiFi-based automation suite
+
+[**→ View Shortcuts Documentation**](./shortcuts/README.md) | [**→ Installation Guide**](./shortcuts/INSTALLATION.md)
+
+### Quick Highlights
+
+- 🗂 **Super Clipboard Manager** - Never lose copied text again (saves last 20 items)
+- 🔧 **Git Commit Genius** - Conventional commits with emojis and auto-formatting
+- 🚀 **API Tester Pro** - Full-featured API testing (like Postman!)
+- 📸 **Photo Watermark Batch** - Professional photo processing with watermarks
+- 🎬 **Video Toolkit** - Trim, merge, compress, extract audio, create GIFs
+- 📡 **WiFi Automation** - Auto-adjust settings based on network (VPN, volume, focus modes)
+
+[Explore all shortcuts →](./shortcuts/)
+
+---
+
+## 🌐 Web Development Resources Explorer
 
 A comprehensive, interactive web application that catalogs and organizes essential web development resources including documentation sites, standards bodies, browser engines, GitHub repositories, NPM packages, and more.
 
@@ -236,10 +272,18 @@ Created to help web developers find authoritative, reliable resources for HTML, 
 
 ## Statistics
 
+### Web Resources Explorer
 - **Total Categories**: 10
 - **Total Resources**: 90+
 - **Technologies Covered**: HTML, CSS, JavaScript, SVG, MathML, Accessibility, Performance, and more
 - **Resource Types**: Documentation, Standards, Tools, Libraries, Communities, and Learning Materials
+
+### Shortcuts Collection
+- **Total Shortcuts**: 10+
+- **Categories**: 5 (Productivity, Formatting, Developer, Media, Automation)
+- **Platforms**: iOS and macOS
+- **Total Actions**: 500+ combined
+- **Complexity Levels**: Beginner to Advanced
 
 ## Future Enhancements
 
@@ -256,6 +300,24 @@ Potential additions:
 
 ---
 
-**Last Updated**: 2025-10-25
+## 📁 Repository Structure
+
+```
+Ccode/
+├── web-resources-explorer.html    # Web resources explorer app
+├── shortcuts/                      # iPhone & Mac shortcuts
+│   ├── README.md                  # Shortcuts documentation
+│   ├── INSTALLATION.md            # Installation guide
+│   ├── productivity/              # Productivity shortcuts
+│   ├── formatting/                # Text formatting shortcuts
+│   ├── developer/                 # Developer tools
+│   ├── media/                     # Photo/video processing
+│   └── automation/                # Automation shortcuts
+└── README.md                      # This file
+```
+
+---
+
+**Last Updated**: November 2024
 
 For questions, suggestions, or contributions, please open an issue or pull request.

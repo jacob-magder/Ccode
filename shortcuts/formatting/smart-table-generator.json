@@ -1,0 +1,275 @@
+{
+  "name": "Smart Table Generator",
+  "description": "Creates beautiful formatted tables from CSV, JSON, or plain text. Outputs as Markdown, HTML, ASCII art, or formatted for Pages/Numbers",
+  "platform": ["iOS", "macOS"],
+  "category": "Formatting",
+  "complexity": "Intermediate",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Get Clipboard",
+      "description": "Get table data"
+    },
+    {
+      "step": 2,
+      "action": "Ask for Input",
+      "prompt": "What format is your data?",
+      "type": "Menu",
+      "options": ["CSV", "Tab-separated", "JSON", "Plain text (detect)"],
+      "description": "Identify format"
+    },
+    {
+      "step": 3,
+      "action": "Set Variable",
+      "name": "InputFormat",
+      "description": "Store format"
+    },
+    {
+      "step": 4,
+      "action": "Ask for Input",
+      "prompt": "Output format?",
+      "type": "Menu",
+      "options": [
+        "📋 Markdown Table",
+        "🌐 HTML Table",
+        "🎨 ASCII Art Table",
+        "📊 CSV (cleaned)",
+        "📑 Pages/Numbers Format",
+        "📈 LaTeX Table"
+      ],
+      "description": "Choose output"
+    },
+    {
+      "step": 5,
+      "action": "Set Variable",
+      "name": "OutputFormat",
+      "description": "Store output format"
+    },
+    {
+      "step": 6,
+      "action": "If",
+      "condition": "Input Format equals CSV",
+      "description": "Parse CSV"
+    },
+    {
+      "step": 7,
+      "action": "Split Text",
+      "separator": "New Lines",
+      "input": "Clipboard",
+      "description": "Split rows"
+    },
+    {
+      "step": 8,
+      "action": "Repeat with Each",
+      "description": "Process each row"
+    },
+    {
+      "step": 9,
+      "action": "Split Text",
+      "separator": ",",
+      "input": "Repeat Item",
+      "description": "Split columns"
+    },
+    {
+      "step": 10,
+      "action": "Add to Variable",
+      "variable": "TableData",
+      "description": "Store row"
+    },
+    {
+      "step": 11,
+      "action": "End Repeat",
+      "description": "End row loop"
+    },
+    {
+      "step": 12,
+      "action": "Otherwise",
+      "description": "Other formats"
+    },
+    {
+      "step": 13,
+      "action": "If",
+      "condition": "Input Format equals JSON",
+      "description": "Parse JSON"
+    },
+    {
+      "step": 14,
+      "action": "Get Dictionary from Input",
+      "input": "Clipboard",
+      "description": "Parse JSON"
+    },
+    {
+      "step": 15,
+      "action": "Get Dictionary Value",
+      "key": "All Keys",
+      "description": "Get headers"
+    },
+    {
+      "step": 16,
+      "action": "Set Variable",
+      "name": "Headers",
+      "description": "Store headers"
+    },
+    {
+      "step": 17,
+      "action": "End If",
+      "description": "End format check"
+    },
+    {
+      "step": 18,
+      "action": "End If",
+      "description": "End format check"
+    },
+    {
+      "step": 19,
+      "action": "If",
+      "condition": "Output Format contains Markdown",
+      "description": "Create Markdown table"
+    },
+    {
+      "step": 20,
+      "action": "Get Item from List",
+      "get": "First Item",
+      "input": "Table Data",
+      "description": "Get headers"
+    },
+    {
+      "step": 21,
+      "action": "Combine Text",
+      "separator": " | ",
+      "description": "Join headers"
+    },
+    {
+      "step": 22,
+      "action": "Text",
+      "content": "| {Combined Text} |\n|{Repeat '---' for each column with ' | '}|\n",
+      "description": "Create header row"
+    },
+    {
+      "step": 23,
+      "action": "Set Variable",
+      "name": "MarkdownTable",
+      "description": "Start table"
+    },
+    {
+      "step": 24,
+      "action": "Get Item from List",
+      "get": "Items in Range",
+      "start": 2,
+      "end": "Last Item",
+      "input": "Table Data",
+      "description": "Get data rows"
+    },
+    {
+      "step": 25,
+      "action": "Repeat with Each",
+      "description": "Process data rows"
+    },
+    {
+      "step": 26,
+      "action": "Combine Text",
+      "separator": " | ",
+      "input": "Repeat Item",
+      "description": "Join columns"
+    },
+    {
+      "step": 27,
+      "action": "Text",
+      "content": "| {Combined Text} |",
+      "description": "Format row"
+    },
+    {
+      "step": 28,
+      "action": "Add to Variable",
+      "variable": "Markdown Table",
+      "description": "Add row"
+    },
+    {
+      "step": 29,
+      "action": "End Repeat",
+      "description": "End row loop"
+    },
+    {
+      "step": 30,
+      "action": "Combine Text",
+      "separator": "New Lines",
+      "input": "Markdown Table",
+      "description": "Final table"
+    },
+    {
+      "step": 31,
+      "action": "Otherwise",
+      "description": "HTML format"
+    },
+    {
+      "step": 32,
+      "action": "If",
+      "condition": "Output Format contains HTML",
+      "description": "Create HTML table"
+    },
+    {
+      "step": 33,
+      "action": "Text",
+      "content": "<table style=\"border-collapse: collapse; width: 100%; font-family: Arial, sans-serif;\">\n  <thead style=\"background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;\">\n    <tr>\n      {Create <th> for each header with padding: 12px; border: 1px solid #ddd;}\n    </tr>\n  </thead>\n  <tbody>\n    {Create <tr> for each row with alternating background: #f9f9f9 and white}\n      {Create <td> for each cell with padding: 10px; border: 1px solid #ddd;}\n    </tr>\n  </tbody>\n</table>",
+      "description": "Styled HTML table"
+    },
+    {
+      "step": 34,
+      "action": "Otherwise",
+      "description": "ASCII art"
+    },
+    {
+      "step": 35,
+      "action": "If",
+      "condition": "Output Format contains ASCII",
+      "description": "ASCII table"
+    },
+    {
+      "step": 36,
+      "action": "Text",
+      "content": "┌─{Calculate max width for each column}─┬─────┬─────┐\n│ {Headers padded to width} │\n├─────┼─────┼─────┤\n│ {Data rows padded} │\n└─────┴─────┴─────┘",
+      "description": "ASCII art table"
+    },
+    {
+      "step": 37,
+      "action": "End If",
+      "description": "End format checks"
+    },
+    {
+      "step": 38,
+      "action": "End If",
+      "description": "End format checks"
+    },
+    {
+      "step": 39,
+      "action": "End If",
+      "description": "End format checks"
+    },
+    {
+      "step": 40,
+      "action": "Copy to Clipboard",
+      "description": "Copy result"
+    },
+    {
+      "step": 41,
+      "action": "Show Notification",
+      "title": "Table Generated!",
+      "body": "{Output Format} table copied to clipboard",
+      "sound": "Success",
+      "description": "Notify completion"
+    },
+    {
+      "step": 42,
+      "action": "Quick Look",
+      "input": "Result",
+      "description": "Preview table"
+    }
+  ],
+  "usage": "Copy CSV/JSON data, run shortcut, choose output format. Perfect for reports, documentation, and presentations.",
+  "tips": [
+    "Works great with data exported from Excel or Google Sheets",
+    "Markdown tables are perfect for GitHub README files",
+    "HTML tables can be styled further with custom CSS",
+    "Use ASCII art tables for documentation or plain text emails"
+  ]
+}

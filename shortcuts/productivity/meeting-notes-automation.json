@@ -1,0 +1,94 @@
+{
+  "name": "Smart Meeting Notes",
+  "description": "Automatically creates formatted meeting notes with attendees, agenda, and action items. Integrates with Calendar.",
+  "platform": ["iOS", "macOS"],
+  "category": "Productivity",
+  "complexity": "Intermediate",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Find Calendar Events",
+      "filter": "Is Today",
+      "description": "Get today's events"
+    },
+    {
+      "step": 2,
+      "action": "Choose from List",
+      "prompt": "Select meeting",
+      "description": "Pick the meeting"
+    },
+    {
+      "step": 3,
+      "action": "Get Details of Calendar Event",
+      "detail": ["Title", "Attendees", "Notes", "Location", "Start Date", "End Date"],
+      "description": "Extract meeting info"
+    },
+    {
+      "step": 4,
+      "action": "Text",
+      "content": "# Meeting Notes: {Event Title}\n\n**Date:** {Start Date|format: MMMM d, yyyy}\n**Time:** {Start Date|format: h:mm a} - {End Date|format: h:mm a}\n**Location:** {Event Location}\n\n## Attendees\n{Event Attendees|join with newline}\n\n## Agenda\n{Event Notes}\n\n## Discussion Points\n- \n- \n- \n\n## Action Items\n- [ ] \n- [ ] \n- [ ] \n\n## Next Steps\n\n\n## Follow-up\n\n\n---\n*Created: {Current Date|format: MMMM d, yyyy at h:mm a}*",
+      "description": "Create formatted template"
+    },
+    {
+      "step": 5,
+      "action": "Ask for Input",
+      "prompt": "Choose save location",
+      "type": "Menu",
+      "options": ["Notes", "Files", "Share"],
+      "description": "Choose where to save"
+    },
+    {
+      "step": 6,
+      "action": "If",
+      "condition": "Input equals Notes",
+      "description": "Save to Notes app"
+    },
+    {
+      "step": 7,
+      "action": "Create Note",
+      "note": "Formatted Text",
+      "folder": "Work/Meetings",
+      "description": "Create in Notes"
+    },
+    {
+      "step": 8,
+      "action": "Otherwise",
+      "description": "Alternative actions"
+    },
+    {
+      "step": 9,
+      "action": "If",
+      "condition": "Input equals Files",
+      "description": "Save to Files"
+    },
+    {
+      "step": 10,
+      "action": "Save File",
+      "filename": "Meeting_{Event Title}_{Current Date|format: yyyy-MM-dd}.md",
+      "path": "iCloud/Documents/Meetings/",
+      "description": "Save as Markdown"
+    },
+    {
+      "step": 11,
+      "action": "Otherwise",
+      "description": "Share option"
+    },
+    {
+      "step": 12,
+      "action": "Share",
+      "input": "Formatted Text",
+      "description": "Share via any app"
+    },
+    {
+      "step": 13,
+      "action": "End If",
+      "description": "End conditionals"
+    }
+  ],
+  "usage": "Run before or during a meeting to create structured notes with all meeting details pre-filled.",
+  "tips": [
+    "Add to Siri: 'Create meeting notes'",
+    "Customize the template to match your note-taking style",
+    "Set up automation to run when joining Zoom/Teams"
+  ]
+}

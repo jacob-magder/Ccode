@@ -1,0 +1,468 @@
+{
+  "name": "Video Toolkit Pro",
+  "description": "Complete video processing suite: trim, merge, compress, extract audio, add subtitles, create GIFs, and convert formats",
+  "platform": ["iOS", "macOS"],
+  "category": "Media",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Ask for Input",
+      "prompt": "Video Tool",
+      "type": "Menu",
+      "options": [
+        "✂️ Trim Video",
+        "🔗 Merge Videos",
+        "🗜 Compress Video",
+        "🎵 Extract Audio",
+        "🎬 Create GIF",
+        "🔄 Convert Format",
+        "⏱ Adjust Speed",
+        "🔇 Remove Audio",
+        "📊 Get Video Info"
+      ],
+      "description": "Select tool"
+    },
+    {
+      "step": 2,
+      "action": "Set Variable",
+      "name": "Tool",
+      "description": "Store selection"
+    },
+    {
+      "step": 3,
+      "action": "If",
+      "condition": "Tool contains Trim Video",
+      "description": "Trim tool"
+    },
+    {
+      "step": 4,
+      "action": "Select File",
+      "type": "Video",
+      "description": "Select video"
+    },
+    {
+      "step": 5,
+      "action": "Get Details of Video",
+      "detail": "Duration",
+      "description": "Get duration"
+    },
+    {
+      "step": 6,
+      "action": "Ask for Input",
+      "prompt": "Video duration: {Duration}s. Enter start time (seconds)",
+      "type": "Number",
+      "default": 0,
+      "description": "Start time"
+    },
+    {
+      "step": 7,
+      "action": "Set Variable",
+      "name": "StartTime",
+      "description": "Store start"
+    },
+    {
+      "step": 8,
+      "action": "Ask for Input",
+      "prompt": "Enter end time (seconds)",
+      "type": "Number",
+      "description": "End time"
+    },
+    {
+      "step": 9,
+      "action": "Set Variable",
+      "name": "EndTime",
+      "description": "Store end"
+    },
+    {
+      "step": 10,
+      "action": "Trim Media",
+      "start": "Start Time",
+      "end": "End Time",
+      "description": "Trim video"
+    },
+    {
+      "step": 11,
+      "action": "Set Variable",
+      "name": "OutputVideo",
+      "description": "Store result"
+    },
+    {
+      "step": 12,
+      "action": "Otherwise",
+      "description": "Merge videos"
+    },
+    {
+      "step": 13,
+      "action": "If",
+      "condition": "Tool contains Merge Videos",
+      "description": "Merge tool"
+    },
+    {
+      "step": 14,
+      "action": "Select File",
+      "type": "Video",
+      "multiple": true,
+      "description": "Select videos"
+    },
+    {
+      "step": 15,
+      "action": "Ask for Input",
+      "prompt": "Add transition between clips?",
+      "type": "Menu",
+      "options": ["None", "Fade", "Dissolve"],
+      "description": "Transition type"
+    },
+    {
+      "step": 16,
+      "action": "Combine Videos",
+      "input": "Selected Videos",
+      "transition": "Input",
+      "description": "Merge videos"
+    },
+    {
+      "step": 17,
+      "action": "Set Variable",
+      "name": "Output Video",
+      "description": "Store result"
+    },
+    {
+      "step": 18,
+      "action": "Otherwise",
+      "description": "Compress video"
+    },
+    {
+      "step": 19,
+      "action": "If",
+      "condition": "Tool contains Compress",
+      "description": "Compression tool"
+    },
+    {
+      "step": 20,
+      "action": "Select File",
+      "type": "Video",
+      "description": "Select video"
+    },
+    {
+      "step": 21,
+      "action": "Get File Size",
+      "description": "Get original size"
+    },
+    {
+      "step": 22,
+      "action": "Set Variable",
+      "name": "OriginalSize",
+      "description": "Store size"
+    },
+    {
+      "step": 23,
+      "action": "Ask for Input",
+      "prompt": "Compression preset",
+      "type": "Menu",
+      "options": [
+        "📱 Mobile (720p, high compression)",
+        "💻 Web (1080p, medium)",
+        "📧 Email (480p, max compression)",
+        "🎬 High Quality (1080p, light)",
+        "Custom"
+      ],
+      "description": "Select preset"
+    },
+    {
+      "step": 24,
+      "action": "If",
+      "condition": "Input contains Mobile",
+      "description": "Mobile preset"
+    },
+    {
+      "step": 25,
+      "action": "Encode Media",
+      "input": "Selected Video",
+      "video_codec": "H.264",
+      "resolution": "1280x720",
+      "bitrate": "2000k",
+      "audio_codec": "AAC",
+      "audio_bitrate": "128k",
+      "description": "Compress for mobile"
+    },
+    {
+      "step": 26,
+      "action": "Otherwise",
+      "description": "Other presets"
+    },
+    {
+      "step": 27,
+      "action": "If",
+      "condition": "Input contains Email",
+      "description": "Email preset"
+    },
+    {
+      "step": 28,
+      "action": "Encode Media",
+      "input": "Selected Video",
+      "resolution": "854x480",
+      "bitrate": "1000k",
+      "description": "Max compression"
+    },
+    {
+      "step": 29,
+      "action": "End If",
+      "description": "End preset check"
+    },
+    {
+      "step": 30,
+      "action": "End If",
+      "description": "End preset check"
+    },
+    {
+      "step": 31,
+      "action": "Set Variable",
+      "name": "Output Video",
+      "description": "Store compressed"
+    },
+    {
+      "step": 32,
+      "action": "Get File Size",
+      "input": "Output Video",
+      "description": "Get new size"
+    },
+    {
+      "step": 33,
+      "action": "Calculate",
+      "operation": "((Original Size - New Size) / Original Size) * 100",
+      "description": "Calculate savings"
+    },
+    {
+      "step": 34,
+      "action": "Show Notification",
+      "title": "Compression Complete!",
+      "body": "Reduced by {Calculation}%. {Original Size} → {New Size}",
+      "description": "Show savings"
+    },
+    {
+      "step": 35,
+      "action": "Otherwise",
+      "description": "Extract audio"
+    },
+    {
+      "step": 36,
+      "action": "If",
+      "condition": "Tool contains Extract Audio",
+      "description": "Audio extraction"
+    },
+    {
+      "step": 37,
+      "action": "Select File",
+      "type": "Video",
+      "description": "Select video"
+    },
+    {
+      "step": 38,
+      "action": "Ask for Input",
+      "prompt": "Audio format",
+      "type": "Menu",
+      "options": ["MP3", "M4A", "WAV", "AIFF"],
+      "description": "Select format"
+    },
+    {
+      "step": 39,
+      "action": "Extract Audio from Video",
+      "format": "Input",
+      "description": "Extract audio"
+    },
+    {
+      "step": 40,
+      "action": "Set Variable",
+      "name": "Output Audio",
+      "description": "Store audio"
+    },
+    {
+      "step": 41,
+      "action": "Ask for Input",
+      "prompt": "Save audio file?",
+      "type": "Menu",
+      "options": ["Save to Files", "Share", "Both"],
+      "description": "Save options"
+    },
+    {
+      "step": 42,
+      "action": "Otherwise",
+      "description": "Create GIF"
+    },
+    {
+      "step": 43,
+      "action": "If",
+      "condition": "Tool contains Create GIF",
+      "description": "GIF creation"
+    },
+    {
+      "step": 44,
+      "action": "Select File",
+      "type": "Video",
+      "description": "Select video"
+    },
+    {
+      "step": 45,
+      "action": "Ask for Input",
+      "prompt": "GIF quality",
+      "type": "Menu",
+      "options": [
+        "High (larger file)",
+        "Medium (balanced)",
+        "Low (smaller file)"
+      ],
+      "description": "Quality setting"
+    },
+    {
+      "step": 46,
+      "action": "Ask for Input",
+      "prompt": "FPS (frames per second)",
+      "type": "Menu",
+      "options": ["30 (smooth)", "15 (standard)", "10 (small)"],
+      "description": "Frame rate"
+    },
+    {
+      "step": 47,
+      "action": "Make GIF",
+      "input": "Selected Video",
+      "fps": "Extract number from selection",
+      "quality": "Map quality to value",
+      "description": "Create GIF"
+    },
+    {
+      "step": 48,
+      "action": "Set Variable",
+      "name": "Output GIF",
+      "description": "Store GIF"
+    },
+    {
+      "step": 49,
+      "action": "Otherwise",
+      "description": "Get info"
+    },
+    {
+      "step": 50,
+      "action": "If",
+      "condition": "Tool contains Get Video Info",
+      "description": "Video info"
+    },
+    {
+      "step": 51,
+      "action": "Select File",
+      "type": "Video",
+      "description": "Select video"
+    },
+    {
+      "step": 52,
+      "action": "Get Details of Video",
+      "details": ["Duration", "Width", "Height", "Frame Rate", "File Size", "Creation Date"],
+      "description": "Get all details"
+    },
+    {
+      "step": 53,
+      "action": "Text",
+      "content": "📹 VIDEO INFORMATION\n\n📏 Resolution: {Width} × {Height}\n⏱ Duration: {Duration} seconds\n🎞 Frame Rate: {Frame Rate} fps\n💾 File Size: {File Size}\n📅 Created: {Creation Date}\n🎬 Format: {File Extension}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📊 Estimated specs:\n• Bitrate: ~{Calculate}\n• Codec: {Detect codec}\n• Audio: {Has audio? Yes/No}",
+      "description": "Format info"
+    },
+    {
+      "step": 54,
+      "action": "Quick Look",
+      "description": "Show info"
+    },
+    {
+      "step": 55,
+      "action": "Copy to Clipboard",
+      "description": "Copy info"
+    },
+    {
+      "step": 56,
+      "action": "Stop Shortcut",
+      "description": "Exit (info only)"
+    },
+    {
+      "step": 57,
+      "action": "End If",
+      "description": "End info tool"
+    },
+    {
+      "step": 58,
+      "action": "End If",
+      "description": "End GIF tool"
+    },
+    {
+      "step": 59,
+      "action": "End If",
+      "description": "End audio tool"
+    },
+    {
+      "step": 60,
+      "action": "End If",
+      "description": "End compress tool"
+    },
+    {
+      "step": 61,
+      "action": "End If",
+      "description": "End merge tool"
+    },
+    {
+      "step": 62,
+      "action": "End If",
+      "description": "End trim tool"
+    },
+    {
+      "step": 63,
+      "action": "Ask for Input",
+      "prompt": "Save output?",
+      "type": "Menu",
+      "options": ["💾 Save to Files", "📤 Share", "📱 Save to Photos", "All"],
+      "description": "Save options"
+    },
+    {
+      "step": 64,
+      "action": "If",
+      "condition": "Input contains Save to Files or All",
+      "description": "Save to files"
+    },
+    {
+      "step": 65,
+      "action": "Save File",
+      "ask_where": true,
+      "description": "Save file"
+    },
+    {
+      "step": 66,
+      "action": "End If",
+      "description": "End save"
+    },
+    {
+      "step": 67,
+      "action": "If",
+      "condition": "Input contains Share",
+      "description": "Share"
+    },
+    {
+      "step": 68,
+      "action": "Share",
+      "description": "Share output"
+    },
+    {
+      "step": 69,
+      "action": "End If",
+      "description": "End share"
+    },
+    {
+      "step": 70,
+      "action": "Show Notification",
+      "title": "✅ Complete!",
+      "body": "Video processing finished",
+      "description": "Done notification"
+    }
+  ],
+  "usage": "All-in-one video processing toolkit. Trim, merge, compress, extract audio, create GIFs, and more!",
+  "tips": [
+    "Compress videos before sending via email (use Email preset)",
+    "Create GIFs from video clips for social media",
+    "Extract audio to create podcasts or music files",
+    "Merge multiple clips to create compilations"
+  ]
+}

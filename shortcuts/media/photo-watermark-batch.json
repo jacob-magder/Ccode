@@ -1,0 +1,427 @@
+{
+  "name": "Photo Watermark Batch Processor",
+  "description": "Batch add watermarks, resize, convert formats, and optimize photos. Perfect for photographers and content creators!",
+  "platform": ["iOS", "macOS"],
+  "category": "Media",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Select Photos",
+      "multiple": true,
+      "description": "Choose photos to process"
+    },
+    {
+      "step": 2,
+      "action": "Count",
+      "input": "Photos",
+      "description": "Count selected"
+    },
+    {
+      "step": 3,
+      "action": "Show Alert",
+      "title": "Photo Processor",
+      "message": "{Count} photos selected. Choose processing options:",
+      "description": "Confirm selection"
+    },
+    {
+      "step": 4,
+      "action": "Ask for Input",
+      "prompt": "Processing options (select multiple)",
+      "type": "Menu",
+      "multiple": true,
+      "options": [
+        "💧 Add Watermark",
+        "📏 Resize Images",
+        "🔄 Convert Format",
+        "⚡️ Optimize/Compress",
+        "🎨 Apply Filter",
+        "✂️ Crop to Aspect Ratio",
+        "🔍 Add Metadata"
+      ],
+      "description": "Select operations"
+    },
+    {
+      "step": 5,
+      "action": "Set Variable",
+      "name": "Operations",
+      "description": "Store operations"
+    },
+    {
+      "step": 6,
+      "action": "Set Variable",
+      "name": "ProcessedPhotos",
+      "value": "Photos",
+      "description": "Initialize processing"
+    },
+    {
+      "step": 7,
+      "action": "If",
+      "condition": "Operations contains Add Watermark",
+      "description": "Watermark process"
+    },
+    {
+      "step": 8,
+      "action": "Ask for Input",
+      "prompt": "Watermark text",
+      "type": "Text",
+      "default": "© 2024 Your Name",
+      "description": "Get watermark text"
+    },
+    {
+      "step": 9,
+      "action": "Set Variable",
+      "name": "WatermarkText",
+      "description": "Store text"
+    },
+    {
+      "step": 10,
+      "action": "Ask for Input",
+      "prompt": "Watermark position",
+      "type": "Menu",
+      "options": [
+        "Bottom Right",
+        "Bottom Left",
+        "Bottom Center",
+        "Top Right",
+        "Top Left",
+        "Center"
+      ],
+      "description": "Select position"
+    },
+    {
+      "step": 11,
+      "action": "Set Variable",
+      "name": "WatermarkPosition",
+      "description": "Store position"
+    },
+    {
+      "step": 12,
+      "action": "Repeat with Each",
+      "input": "Processed Photos",
+      "description": "Process each photo"
+    },
+    {
+      "step": 13,
+      "action": "Overlay Image",
+      "image": "Repeat Item",
+      "text": "Watermark Text",
+      "position": "Watermark Position",
+      "opacity": 0.7,
+      "font_size": 24,
+      "color": "white",
+      "description": "Add watermark"
+    },
+    {
+      "step": 14,
+      "action": "Add to Variable",
+      "variable": "WatermarkedPhotos",
+      "description": "Collect result"
+    },
+    {
+      "step": 15,
+      "action": "End Repeat",
+      "description": "End watermark loop"
+    },
+    {
+      "step": 16,
+      "action": "Set Variable",
+      "name": "Processed Photos",
+      "value": "Watermarked Photos",
+      "description": "Update photos"
+    },
+    {
+      "step": 17,
+      "action": "End If",
+      "description": "End watermark"
+    },
+    {
+      "step": 18,
+      "action": "If",
+      "condition": "Operations contains Resize Images",
+      "description": "Resize process"
+    },
+    {
+      "step": 19,
+      "action": "Ask for Input",
+      "prompt": "Resize method",
+      "type": "Menu",
+      "options": [
+        "Fixed Width (maintain aspect)",
+        "Fixed Height (maintain aspect)",
+        "Exact Dimensions",
+        "Percentage",
+        "Instagram (1080x1080)",
+        "HD (1920x1080)",
+        "4K (3840x2160)"
+      ],
+      "description": "Select resize method"
+    },
+    {
+      "step": 20,
+      "action": "Set Variable",
+      "name": "ResizeMethod",
+      "description": "Store method"
+    },
+    {
+      "step": 21,
+      "action": "If",
+      "condition": "Resize Method equals Fixed Width",
+      "description": "Width resize"
+    },
+    {
+      "step": 22,
+      "action": "Ask for Input",
+      "prompt": "Width in pixels",
+      "type": "Number",
+      "default": 1920,
+      "description": "Get width"
+    },
+    {
+      "step": 23,
+      "action": "Resize Image",
+      "input": "Processed Photos",
+      "width": "Input",
+      "description": "Resize by width"
+    },
+    {
+      "step": 24,
+      "action": "Otherwise",
+      "description": "Preset sizes"
+    },
+    {
+      "step": 25,
+      "action": "If",
+      "condition": "Resize Method contains Instagram",
+      "description": "Instagram size"
+    },
+    {
+      "step": 26,
+      "action": "Resize Image",
+      "input": "Processed Photos",
+      "width": 1080,
+      "height": 1080,
+      "description": "Instagram square"
+    },
+    {
+      "step": 27,
+      "action": "End If",
+      "description": "End size check"
+    },
+    {
+      "step": 28,
+      "action": "End If",
+      "description": "End resize method"
+    },
+    {
+      "step": 29,
+      "action": "Set Variable",
+      "name": "Processed Photos",
+      "description": "Update photos"
+    },
+    {
+      "step": 30,
+      "action": "End If",
+      "description": "End resize"
+    },
+    {
+      "step": 31,
+      "action": "If",
+      "condition": "Operations contains Convert Format",
+      "description": "Format conversion"
+    },
+    {
+      "step": 32,
+      "action": "Ask for Input",
+      "prompt": "Output format",
+      "type": "Menu",
+      "options": ["JPEG", "PNG", "HEIF", "TIFF", "GIF", "WebP"],
+      "description": "Select format"
+    },
+    {
+      "step": 33,
+      "action": "Convert Image",
+      "input": "Processed Photos",
+      "format": "Input",
+      "description": "Convert format"
+    },
+    {
+      "step": 34,
+      "action": "Set Variable",
+      "name": "Processed Photos",
+      "description": "Update photos"
+    },
+    {
+      "step": 35,
+      "action": "End If",
+      "description": "End format conversion"
+    },
+    {
+      "step": 36,
+      "action": "If",
+      "condition": "Operations contains Optimize/Compress",
+      "description": "Compression"
+    },
+    {
+      "step": 37,
+      "action": "Ask for Input",
+      "prompt": "Quality level",
+      "type": "Menu",
+      "options": [
+        "High (90%) - Best quality",
+        "Medium (75%) - Balanced",
+        "Low (60%) - Smaller files",
+        "Web Optimized (70%)"
+      ],
+      "description": "Select quality"
+    },
+    {
+      "step": 38,
+      "action": "Encode Media",
+      "input": "Processed Photos",
+      "quality": "Extract percentage from selection",
+      "description": "Compress images"
+    },
+    {
+      "step": 39,
+      "action": "Set Variable",
+      "name": "Processed Photos",
+      "description": "Update photos"
+    },
+    {
+      "step": 40,
+      "action": "End If",
+      "description": "End compression"
+    },
+    {
+      "step": 41,
+      "action": "If",
+      "condition": "Operations contains Apply Filter",
+      "description": "Apply filters"
+    },
+    {
+      "step": 42,
+      "action": "Ask for Input",
+      "prompt": "Choose filter",
+      "type": "Menu",
+      "options": [
+        "Vivid",
+        "Dramatic",
+        "Mono",
+        "Noir",
+        "Chrome",
+        "Fade",
+        "Instant",
+        "Process",
+        "Transfer",
+        "Sepia"
+      ],
+      "description": "Select filter"
+    },
+    {
+      "step": 43,
+      "action": "Apply Filter",
+      "input": "Processed Photos",
+      "filter": "Input",
+      "description": "Apply filter"
+    },
+    {
+      "step": 44,
+      "action": "Set Variable",
+      "name": "Processed Photos",
+      "description": "Update photos"
+    },
+    {
+      "step": 45,
+      "action": "End If",
+      "description": "End filter"
+    },
+    {
+      "step": 46,
+      "action": "Get Current Date",
+      "description": "Get timestamp"
+    },
+    {
+      "step": 47,
+      "action": "Format Date",
+      "format": "yyyy-MM-dd_HHmmss",
+      "description": "Format timestamp"
+    },
+    {
+      "step": 48,
+      "action": "Set Variable",
+      "name": "Timestamp",
+      "description": "Store timestamp"
+    },
+    {
+      "step": 49,
+      "action": "Ask for Input",
+      "prompt": "Save processed images?",
+      "type": "Menu",
+      "options": [
+        "📁 Save to Files",
+        "📤 Share",
+        "💾 Save to Photos",
+        "📋 All of the above"
+      ],
+      "description": "Save options"
+    },
+    {
+      "step": 50,
+      "action": "If",
+      "condition": "Input contains Save to Files or All",
+      "description": "Save to files"
+    },
+    {
+      "step": 51,
+      "action": "Create Folder",
+      "path": "iCloud/Processed_Photos_{Timestamp}",
+      "description": "Create output folder"
+    },
+    {
+      "step": 52,
+      "action": "Save File",
+      "input": "Processed Photos",
+      "destination": "Created Folder",
+      "description": "Save files"
+    },
+    {
+      "step": 53,
+      "action": "End If",
+      "description": "End save to files"
+    },
+    {
+      "step": 54,
+      "action": "If",
+      "condition": "Input contains Save to Photos or All",
+      "description": "Save to Photos"
+    },
+    {
+      "step": 55,
+      "action": "Save to Photo Album",
+      "input": "Processed Photos",
+      "album": "Processed",
+      "description": "Save to album"
+    },
+    {
+      "step": 56,
+      "action": "End If",
+      "description": "End save to photos"
+    },
+    {
+      "step": 57,
+      "action": "Show Notification",
+      "title": "✅ Processing Complete!",
+      "body": "{Count} photos processed and saved",
+      "sound": "Success",
+      "description": "Notify completion"
+    }
+  ],
+  "usage": "Select multiple photos and batch process with watermarks, resize, filters, and more. Perfect for Instagram, portfolios, or client deliveries.",
+  "tips": [
+    "Process photos before uploading to social media",
+    "Create presets by saving shortcut variations",
+    "Use for batch processing client photos",
+    "Combine operations for complete workflow"
+  ]
+}

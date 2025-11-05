@@ -1,0 +1,282 @@
+{
+  "name": "Regex Playground",
+  "description": "Interactive regex tester with pattern library, explanation generator, and real-time matching. Debug and build regex patterns on the go!",
+  "platform": ["iOS", "macOS"],
+  "category": "Developer",
+  "complexity": "Intermediate",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Ask for Input",
+      "prompt": "Choose mode",
+      "type": "Menu",
+      "options": [
+        "🧪 Test Regex",
+        "📚 Pattern Library",
+        "🎓 Learn Regex",
+        "🔧 Build Pattern"
+      ],
+      "description": "Select mode"
+    },
+    {
+      "step": 2,
+      "action": "If",
+      "condition": "Input equals Test Regex",
+      "description": "Test mode"
+    },
+    {
+      "step": 3,
+      "action": "Ask for Input",
+      "prompt": "Enter regex pattern",
+      "type": "Text",
+      "default": "",
+      "description": "Get pattern"
+    },
+    {
+      "step": 4,
+      "action": "Set Variable",
+      "name": "Pattern",
+      "description": "Store pattern"
+    },
+    {
+      "step": 5,
+      "action": "Ask for Input",
+      "prompt": "Enter test text",
+      "type": "Text",
+      "multiline": true,
+      "description": "Get test text"
+    },
+    {
+      "step": 6,
+      "action": "Set Variable",
+      "name": "TestText",
+      "description": "Store text"
+    },
+    {
+      "step": 7,
+      "action": "Match Text",
+      "pattern": "Pattern",
+      "input": "Test Text",
+      "description": "Find matches"
+    },
+    {
+      "step": 8,
+      "action": "Count",
+      "input": "Matches",
+      "description": "Count matches"
+    },
+    {
+      "step": 9,
+      "action": "Set Variable",
+      "name": "MatchCount",
+      "description": "Store count"
+    },
+    {
+      "step": 10,
+      "action": "If",
+      "condition": "Match Count is greater than 0",
+      "description": "Has matches"
+    },
+    {
+      "step": 11,
+      "action": "Combine Text",
+      "separator": "New Lines",
+      "input": "Matches",
+      "description": "Format matches"
+    },
+    {
+      "step": 12,
+      "action": "Text",
+      "content": "✅ REGEX MATCH SUCCESS!\n\n🎯 Pattern: {Pattern}\n\n📊 Matches Found: {Match Count}\n\n📝 Matched Text:\n{Combined Matches}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n📄 Original Text:\n{Test Text}",
+      "description": "Success output"
+    },
+    {
+      "step": 13,
+      "action": "Otherwise",
+      "description": "No matches"
+    },
+    {
+      "step": 14,
+      "action": "Text",
+      "content": "❌ NO MATCHES FOUND\n\n🎯 Pattern: {Pattern}\n\n📄 Test Text:\n{Test Text}\n\n💡 Tips:\n• Check your regex syntax\n• Try escaping special characters\n• Use regex101.com for detailed testing",
+      "description": "No match output"
+    },
+    {
+      "step": 15,
+      "action": "End If",
+      "description": "End match check"
+    },
+    {
+      "step": 16,
+      "action": "Quick Look",
+      "description": "Show results"
+    },
+    {
+      "step": 17,
+      "action": "Copy to Clipboard",
+      "description": "Copy results"
+    },
+    {
+      "step": 18,
+      "action": "Otherwise",
+      "description": "Pattern library"
+    },
+    {
+      "step": 19,
+      "action": "If",
+      "condition": "Input equals Pattern Library",
+      "description": "Show patterns"
+    },
+    {
+      "step": 20,
+      "action": "Ask for Input",
+      "prompt": "Common Regex Patterns",
+      "type": "Menu",
+      "options": [
+        "📧 Email Address",
+        "🔗 URL",
+        "📱 Phone Number (US)",
+        "💳 Credit Card",
+        "🔢 IP Address (IPv4)",
+        "📅 Date (YYYY-MM-DD)",
+        "🕐 Time (HH:MM)",
+        "#️⃣ Hex Color Code",
+        "🔐 Password (Strong)",
+        "📝 Username",
+        "💻 MAC Address",
+        "🌐 Domain Name",
+        "📦 Semantic Version",
+        "💰 Currency (USD)",
+        "📏 HTML Tag"
+      ],
+      "description": "Select pattern"
+    },
+    {
+      "step": 21,
+      "action": "Dictionary",
+      "keys": {
+        "📧 Email Address": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "🔗 URL": "https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)",
+        "📱 Phone Number (US)": "^(\\+1[-\\s]?)?\\(?([0-9]{3})\\)?[-\\s]?([0-9]{3})[-\\s]?([0-9]{4})$",
+        "💳 Credit Card": "^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\\d{3})\\d{11})$",
+        "🔢 IP Address (IPv4)": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$",
+        "📅 Date (YYYY-MM-DD)": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+        "🕐 Time (HH:MM)": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$",
+        "#️⃣ Hex Color Code": "^#?([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$",
+        "🔐 Password (Strong)": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
+        "📝 Username": "^[a-zA-Z0-9_-]{3,16}$",
+        "💻 MAC Address": "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$",
+        "🌐 Domain Name": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$",
+        "📦 Semantic Version": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+        "💰 Currency (USD)": "^\\$?[0-9]{1,3}(,?[0-9]{3})*\\.?[0-9]{0,2}$",
+        "📏 HTML Tag": "<\\/?[a-z][a-z0-9]*[^<>]*>"
+      },
+      "description": "Pattern database"
+    },
+    {
+      "step": 22,
+      "action": "Get Dictionary Value",
+      "key": "Input",
+      "description": "Get selected pattern"
+    },
+    {
+      "step": 23,
+      "action": "Set Variable",
+      "name": "SelectedPattern",
+      "description": "Store pattern"
+    },
+    {
+      "step": 24,
+      "action": "Text",
+      "content": "📋 {Input}\n\n🎯 Regex Pattern:\n{Selected Pattern}\n\n💡 Description:\n{Get description for pattern}\n\n✨ Example matches:\n{Get examples}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPattern copied to clipboard!",
+      "description": "Format pattern info"
+    },
+    {
+      "step": 25,
+      "action": "Copy to Clipboard",
+      "input": "Selected Pattern",
+      "description": "Copy pattern"
+    },
+    {
+      "step": 26,
+      "action": "Quick Look",
+      "description": "Show info"
+    },
+    {
+      "step": 27,
+      "action": "Otherwise",
+      "description": "Build pattern"
+    },
+    {
+      "step": 28,
+      "action": "If",
+      "condition": "Input equals Build Pattern",
+      "description": "Pattern builder"
+    },
+    {
+      "step": 29,
+      "action": "Ask for Input",
+      "prompt": "What do you want to match?",
+      "type": "Menu",
+      "options": [
+        "📧 Email addresses",
+        "🔢 Numbers only",
+        "🔤 Letters only",
+        "🔠 Alphanumeric",
+        "📝 Words",
+        "🌐 URLs",
+        "📅 Dates",
+        "Custom pattern"
+      ],
+      "description": "Pattern type"
+    },
+    {
+      "step": 30,
+      "action": "Ask for Input",
+      "prompt": "Requirements",
+      "type": "Menu",
+      "multiple": true,
+      "options": [
+        "Must start with pattern",
+        "Must end with pattern",
+        "Case insensitive",
+        "Match whole string only",
+        "Find all occurrences"
+      ],
+      "description": "Pattern options"
+    },
+    {
+      "step": 31,
+      "action": "Text",
+      "content": "🎯 Generated Pattern:\n{Construct pattern based on selections}\n\n📝 Explanation:\n{Explain what the pattern does}\n\n✅ Test Examples:\n• {Generate test cases}\n\n❌ Non-Match Examples:\n• {Generate negative cases}",
+      "description": "Build and explain"
+    },
+    {
+      "step": 32,
+      "action": "Quick Look",
+      "description": "Show built pattern"
+    },
+    {
+      "step": 33,
+      "action": "End If",
+      "description": "End build mode"
+    },
+    {
+      "step": 34,
+      "action": "End If",
+      "description": "End library mode"
+    },
+    {
+      "step": 35,
+      "action": "End If",
+      "description": "End test mode"
+    }
+  ],
+  "usage": "Test regex patterns, access common patterns library, or build new patterns interactively.",
+  "tips": [
+    "Use the pattern library for quick access to validated regex",
+    "Test your patterns with multiple test cases",
+    "Save frequently used patterns to Notes for reuse",
+    "Combine with Text Transformer for powerful text processing"
+  ]
+}

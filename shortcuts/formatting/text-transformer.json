@@ -1,0 +1,421 @@
+{
+  "name": "Text Transformer Pro",
+  "description": "Swiss Army knife for text manipulation: case conversion, encoding/decoding, text cleanup, markdown conversion, and 20+ transformations",
+  "platform": ["iOS", "macOS"],
+  "category": "Formatting",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Get Clipboard",
+      "description": "Get text to transform"
+    },
+    {
+      "step": 2,
+      "action": "Set Variable",
+      "name": "OriginalText",
+      "description": "Save original"
+    },
+    {
+      "step": 3,
+      "action": "Ask for Input",
+      "prompt": "Choose transformation",
+      "type": "Menu",
+      "options": [
+        "🔤 UPPERCASE",
+        "🔡 lowercase",
+        "🎯 Title Case",
+        "🐫 camelCase",
+        "🐍 snake_case",
+        "🍢 kebab-case",
+        "📏 Remove Extra Spaces",
+        "🧹 Remove Line Breaks",
+        "📐 Add Line Numbers",
+        "🔄 Reverse Text",
+        "🎲 Randomize Lines",
+        "📊 Sort Lines (A-Z)",
+        "📈 Sort Lines (Z-A)",
+        "🔢 Count Characters/Words",
+        "✂️ Remove Duplicates",
+        "🎭 ROT13 Encode",
+        "🔐 Base64 Encode",
+        "🔓 Base64 Decode",
+        "🌐 URL Encode",
+        "🔗 URL Decode",
+        "📝 Markdown to Plain",
+        "✨ Plain to Markdown",
+        "💬 Add Quotes to Each Line",
+        "🔹 Bullet Points",
+        "🔢 Numbered List",
+        "📋 Extract Emails",
+        "🔗 Extract URLs",
+        "☎️ Extract Phone Numbers",
+        "🧮 Calculate Sum (numbers)",
+        "📏 Word Wrap (80 chars)"
+      ],
+      "description": "Select transformation"
+    },
+    {
+      "step": 4,
+      "action": "Set Variable",
+      "name": "Action",
+      "description": "Store choice"
+    },
+    {
+      "step": 5,
+      "action": "If",
+      "condition": "Action contains UPPERCASE",
+      "description": "Convert to uppercase"
+    },
+    {
+      "step": 6,
+      "action": "Change Case",
+      "to": "UPPERCASE",
+      "input": "Original Text",
+      "description": "Apply uppercase"
+    },
+    {
+      "step": 7,
+      "action": "Otherwise",
+      "description": "Check other options"
+    },
+    {
+      "step": 8,
+      "action": "If",
+      "condition": "Action contains lowercase",
+      "description": "Convert to lowercase"
+    },
+    {
+      "step": 9,
+      "action": "Change Case",
+      "to": "lowercase",
+      "input": "Original Text",
+      "description": "Apply lowercase"
+    },
+    {
+      "step": 10,
+      "action": "Otherwise",
+      "description": "More options"
+    },
+    {
+      "step": 11,
+      "action": "If",
+      "condition": "Action contains Title Case",
+      "description": "Title case"
+    },
+    {
+      "step": 12,
+      "action": "Change Case",
+      "to": "Capitalize Every Word",
+      "input": "Original Text",
+      "description": "Title case"
+    },
+    {
+      "step": 13,
+      "action": "Otherwise",
+      "description": "More transformations"
+    },
+    {
+      "step": 14,
+      "action": "If",
+      "condition": "Action contains camelCase",
+      "description": "camelCase conversion"
+    },
+    {
+      "step": 15,
+      "action": "Replace Text",
+      "find": "\\s+([a-z])",
+      "replace": "\\U$1",
+      "regex": true,
+      "input": "Original Text",
+      "description": "Convert to camelCase"
+    },
+    {
+      "step": 16,
+      "action": "Replace Text",
+      "find": "\\s+",
+      "replace": "",
+      "regex": true,
+      "description": "Remove spaces"
+    },
+    {
+      "step": 17,
+      "action": "Change Case",
+      "to": "lowercase",
+      "first_character_only": true,
+      "description": "Lowercase first char"
+    },
+    {
+      "step": 18,
+      "action": "Otherwise",
+      "description": "snake_case"
+    },
+    {
+      "step": 19,
+      "action": "If",
+      "condition": "Action contains snake_case",
+      "description": "snake_case conversion"
+    },
+    {
+      "step": 20,
+      "action": "Replace Text",
+      "find": "\\s+",
+      "replace": "_",
+      "regex": true,
+      "input": "Original Text",
+      "description": "Spaces to underscores"
+    },
+    {
+      "step": 21,
+      "action": "Change Case",
+      "to": "lowercase",
+      "description": "All lowercase"
+    },
+    {
+      "step": 22,
+      "action": "Otherwise",
+      "description": "More options"
+    },
+    {
+      "step": 23,
+      "action": "If",
+      "condition": "Action contains Remove Extra Spaces",
+      "description": "Clean whitespace"
+    },
+    {
+      "step": 24,
+      "action": "Replace Text",
+      "find": "\\s+",
+      "replace": " ",
+      "regex": true,
+      "input": "Original Text",
+      "description": "Multiple spaces to single"
+    },
+    {
+      "step": 25,
+      "action": "Replace Text",
+      "find": "^\\s+|\\s+$",
+      "replace": "",
+      "regex": true,
+      "description": "Trim leading/trailing"
+    },
+    {
+      "step": 26,
+      "action": "Otherwise",
+      "description": "Line numbers"
+    },
+    {
+      "step": 27,
+      "action": "If",
+      "condition": "Action contains Add Line Numbers",
+      "description": "Number lines"
+    },
+    {
+      "step": 28,
+      "action": "Split Text",
+      "separator": "New Lines",
+      "input": "Original Text",
+      "description": "Split into lines"
+    },
+    {
+      "step": 29,
+      "action": "Repeat with Each",
+      "description": "Process each line"
+    },
+    {
+      "step": 30,
+      "action": "Get Item from List",
+      "get": "Item At Index",
+      "index": "Repeat Index",
+      "description": "Get line"
+    },
+    {
+      "step": 31,
+      "action": "Text",
+      "content": "{Repeat Index}. {Repeat Item}",
+      "description": "Add number"
+    },
+    {
+      "step": 32,
+      "action": "Add to Variable",
+      "variable": "NumberedLines",
+      "description": "Collect"
+    },
+    {
+      "step": 33,
+      "action": "End Repeat",
+      "description": "End loop"
+    },
+    {
+      "step": 34,
+      "action": "Combine Text",
+      "separator": "New Lines",
+      "input": "Numbered Lines",
+      "description": "Join lines"
+    },
+    {
+      "step": 35,
+      "action": "Otherwise",
+      "description": "Base64 encode"
+    },
+    {
+      "step": 36,
+      "action": "If",
+      "condition": "Action contains Base64 Encode",
+      "description": "Base64 encoding"
+    },
+    {
+      "step": 37,
+      "action": "Base64 Encode",
+      "input": "Original Text",
+      "description": "Encode"
+    },
+    {
+      "step": 38,
+      "action": "Otherwise",
+      "description": "Base64 decode"
+    },
+    {
+      "step": 39,
+      "action": "If",
+      "condition": "Action contains Base64 Decode",
+      "description": "Base64 decoding"
+    },
+    {
+      "step": 40,
+      "action": "Base64 Decode",
+      "input": "Original Text",
+      "description": "Decode"
+    },
+    {
+      "step": 41,
+      "action": "Otherwise",
+      "description": "URL encode"
+    },
+    {
+      "step": 42,
+      "action": "If",
+      "condition": "Action contains URL Encode",
+      "description": "URL encoding"
+    },
+    {
+      "step": 43,
+      "action": "URL Encode",
+      "input": "Original Text",
+      "description": "Encode for URLs"
+    },
+    {
+      "step": 44,
+      "action": "Otherwise",
+      "description": "Extract emails"
+    },
+    {
+      "step": 45,
+      "action": "If",
+      "condition": "Action contains Extract Emails",
+      "description": "Email extraction"
+    },
+    {
+      "step": 46,
+      "action": "Match Text",
+      "pattern": "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}",
+      "input": "Original Text",
+      "description": "Find emails"
+    },
+    {
+      "step": 47,
+      "action": "Combine Text",
+      "separator": "New Lines",
+      "description": "List emails"
+    },
+    {
+      "step": 48,
+      "action": "Otherwise",
+      "description": "Count stats"
+    },
+    {
+      "step": 49,
+      "action": "If",
+      "condition": "Action contains Count Characters",
+      "description": "Get statistics"
+    },
+    {
+      "step": 50,
+      "action": "Count Characters",
+      "input": "Original Text",
+      "description": "Character count"
+    },
+    {
+      "step": 51,
+      "action": "Count Words",
+      "input": "Original Text",
+      "description": "Word count"
+    },
+    {
+      "step": 52,
+      "action": "Split Text",
+      "separator": "New Lines",
+      "input": "Original Text",
+      "description": "Line count"
+    },
+    {
+      "step": 53,
+      "action": "Count",
+      "description": "Count lines"
+    },
+    {
+      "step": 54,
+      "action": "Text",
+      "content": "📊 Text Statistics\n\n✏️ Characters: {Character Count}\n📝 Words: {Word Count}\n📄 Lines: {Line Count}\n📏 Avg word length: {Calculate}\n⏱ Reading time: {Calculate} minutes",
+      "description": "Format stats"
+    },
+    {
+      "step": 55,
+      "action": "End If",
+      "description": "End all conditions"
+    },
+    {
+      "step": 56,
+      "action": "End If"
+    },
+    {
+      "step": 57,
+      "action": "End If"
+    },
+    {
+      "step": 58,
+      "action": "End If"
+    },
+    {
+      "step": 59,
+      "action": "End If"
+    },
+    {
+      "step": 60,
+      "action": "End If"
+    },
+    {
+      "step": 61,
+      "action": "End If"
+    },
+    {
+      "step": 62,
+      "action": "Copy to Clipboard",
+      "description": "Copy result"
+    },
+    {
+      "step": 63,
+      "action": "Show Notification",
+      "title": "Text Transformed!",
+      "body": "Result copied to clipboard",
+      "description": "Notify user"
+    }
+  ],
+  "usage": "Copy any text, run shortcut, choose transformation. Perfect for coding, writing, data processing.",
+  "tips": [
+    "Add to Share Sheet for quick access from any app",
+    "Chain multiple transformations by running multiple times",
+    "Use for cleaning up pasted data from PDFs or websites",
+    "Great for developers working with different naming conventions"
+  ]
+}

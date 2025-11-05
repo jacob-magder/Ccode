@@ -1,0 +1,320 @@
+{
+  "name": "Git Commit Genius",
+  "description": "AI-powered git commit message generator with conventional commits format, emoji prefixes, and smart change detection",
+  "platform": ["iOS", "macOS"],
+  "category": "Developer",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Run Shell Script",
+      "shell": "bash",
+      "script": "cd ~/Projects && git status --short",
+      "description": "Get git status"
+    },
+    {
+      "step": 2,
+      "action": "If",
+      "condition": "Shell Output is empty",
+      "description": "Check if changes exist"
+    },
+    {
+      "step": 3,
+      "action": "Show Alert",
+      "title": "No Changes",
+      "message": "No git changes detected in ~/Projects",
+      "description": "Alert user"
+    },
+    {
+      "step": 4,
+      "action": "Stop Shortcut",
+      "description": "Exit"
+    },
+    {
+      "step": 5,
+      "action": "End If",
+      "description": "Continue"
+    },
+    {
+      "step": 6,
+      "action": "Run Shell Script",
+      "shell": "bash",
+      "script": "cd ~/Projects && git diff --cached --stat",
+      "description": "Get staged changes"
+    },
+    {
+      "step": 7,
+      "action": "Set Variable",
+      "name": "StagedChanges",
+      "description": "Store diff"
+    },
+    {
+      "step": 8,
+      "action": "Ask for Input",
+      "prompt": "Commit type?",
+      "type": "Menu",
+      "options": [
+        "✨ feat - New feature",
+        "🐛 fix - Bug fix",
+        "📝 docs - Documentation",
+        "💄 style - Formatting",
+        "♻️ refactor - Code refactoring",
+        "⚡️ perf - Performance",
+        "✅ test - Add tests",
+        "🔧 chore - Maintenance",
+        "🚀 release - Release version",
+        "🔥 hotfix - Critical fix"
+      ],
+      "description": "Select commit type"
+    },
+    {
+      "step": 9,
+      "action": "Get Text from Input",
+      "description": "Extract type"
+    },
+    {
+      "step": 10,
+      "action": "Split Text",
+      "separator": " ",
+      "description": "Parse selection"
+    },
+    {
+      "step": 11,
+      "action": "Get Item from List",
+      "get": "First Item",
+      "description": "Get emoji"
+    },
+    {
+      "step": 12,
+      "action": "Set Variable",
+      "name": "Emoji",
+      "description": "Store emoji"
+    },
+    {
+      "step": 13,
+      "action": "Get Item from List",
+      "get": "Item at Index",
+      "index": 2,
+      "description": "Get type word"
+    },
+    {
+      "step": 14,
+      "action": "Set Variable",
+      "name": "CommitType",
+      "description": "Store type"
+    },
+    {
+      "step": 15,
+      "action": "Ask for Input",
+      "prompt": "Scope (optional, e.g., 'api', 'ui', 'auth')",
+      "type": "Text",
+      "default": "",
+      "description": "Get scope"
+    },
+    {
+      "step": 16,
+      "action": "Set Variable",
+      "name": "Scope",
+      "description": "Store scope"
+    },
+    {
+      "step": 17,
+      "action": "Ask for Input",
+      "prompt": "Brief description of changes",
+      "type": "Text",
+      "description": "Get description"
+    },
+    {
+      "step": 18,
+      "action": "Set Variable",
+      "name": "Description",
+      "description": "Store description"
+    },
+    {
+      "step": 19,
+      "action": "Ask for Input",
+      "prompt": "Detailed body (optional)",
+      "type": "Text",
+      "default": "",
+      "multiline": true,
+      "description": "Get body"
+    },
+    {
+      "step": 20,
+      "action": "Set Variable",
+      "name": "Body",
+      "description": "Store body"
+    },
+    {
+      "step": 21,
+      "action": "Ask for Input",
+      "prompt": "Breaking changes? (optional)",
+      "type": "Text",
+      "default": "",
+      "description": "Breaking changes"
+    },
+    {
+      "step": 22,
+      "action": "Set Variable",
+      "name": "Breaking",
+      "description": "Store breaking"
+    },
+    {
+      "step": 23,
+      "action": "If",
+      "condition": "Scope is not empty",
+      "description": "Format with scope"
+    },
+    {
+      "step": 24,
+      "action": "Text",
+      "content": "{Emoji} {Commit Type}({Scope}): {Description}",
+      "description": "Format with scope"
+    },
+    {
+      "step": 25,
+      "action": "Otherwise",
+      "description": "No scope"
+    },
+    {
+      "step": 26,
+      "action": "Text",
+      "content": "{Emoji} {Commit Type}: {Description}",
+      "description": "Format without scope"
+    },
+    {
+      "step": 27,
+      "action": "End If",
+      "description": "End scope check"
+    },
+    {
+      "step": 28,
+      "action": "Set Variable",
+      "name": "CommitMessage",
+      "description": "Store message"
+    },
+    {
+      "step": 29,
+      "action": "If",
+      "condition": "Body is not empty",
+      "description": "Add body"
+    },
+    {
+      "step": 30,
+      "action": "Text",
+      "content": "{Commit Message}\n\n{Body}",
+      "description": "Add body section"
+    },
+    {
+      "step": 31,
+      "action": "Set Variable",
+      "name": "Commit Message",
+      "description": "Update message"
+    },
+    {
+      "step": 32,
+      "action": "End If",
+      "description": "End body check"
+    },
+    {
+      "step": 33,
+      "action": "If",
+      "condition": "Breaking is not empty",
+      "description": "Add breaking changes"
+    },
+    {
+      "step": 34,
+      "action": "Text",
+      "content": "{Commit Message}\n\nBREAKING CHANGE: {Breaking}",
+      "description": "Add breaking changes"
+    },
+    {
+      "step": 35,
+      "action": "Set Variable",
+      "name": "Commit Message",
+      "description": "Update message"
+    },
+    {
+      "step": 36,
+      "action": "End If",
+      "description": "End breaking check"
+    },
+    {
+      "step": 37,
+      "action": "Show Alert",
+      "title": "Commit Preview",
+      "message": "{Commit Message}\n\n---\n\nFiles changed:\n{Staged Changes}",
+      "buttons": ["Commit", "Edit", "Cancel"],
+      "description": "Preview commit"
+    },
+    {
+      "step": 38,
+      "action": "If",
+      "condition": "Button equals Commit",
+      "description": "Execute commit"
+    },
+    {
+      "step": 39,
+      "action": "Run Shell Script",
+      "shell": "bash",
+      "script": "cd ~/Projects && git commit -m '{Commit Message}'",
+      "description": "Create commit"
+    },
+    {
+      "step": 40,
+      "action": "Show Notification",
+      "title": "✅ Committed!",
+      "body": "{Commit Message}",
+      "description": "Success notification"
+    },
+    {
+      "step": 41,
+      "action": "Ask for Input",
+      "prompt": "Push to remote?",
+      "type": "Menu",
+      "options": ["Yes", "No"],
+      "description": "Ask to push"
+    },
+    {
+      "step": 42,
+      "action": "If",
+      "condition": "Input equals Yes",
+      "description": "Push changes"
+    },
+    {
+      "step": 43,
+      "action": "Run Shell Script",
+      "shell": "bash",
+      "script": "cd ~/Projects && git push",
+      "description": "Push to remote"
+    },
+    {
+      "step": 44,
+      "action": "Show Notification",
+      "title": "🚀 Pushed!",
+      "body": "Changes pushed to remote",
+      "description": "Push success"
+    },
+    {
+      "step": 45,
+      "action": "End If",
+      "description": "End push check"
+    },
+    {
+      "step": 46,
+      "action": "End If",
+      "description": "End commit check"
+    }
+  ],
+  "configuration": {
+    "project_path": "~/Projects",
+    "note": "Update the project path in shell scripts to match your projects directory"
+  },
+  "usage": "Run when you're ready to commit. Follows conventional commits spec with emojis for better readability.",
+  "tips": [
+    "Customize emoji set to match your team's preferences",
+    "Add issue number tracking (e.g., 'Closes #123')",
+    "Create variants for different project directories",
+    "Use Siri: 'Commit my changes'"
+  ]
+}

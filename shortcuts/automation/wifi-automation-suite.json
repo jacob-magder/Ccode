@@ -1,0 +1,234 @@
+{
+  "name": "WiFi Automation Suite",
+  "description": "Automatically adjust settings based on WiFi network: toggle VPN, set volume, enable/disable services, and run custom actions",
+  "platform": ["iOS", "macOS"],
+  "category": "Automation",
+  "complexity": "Intermediate",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Get Current WiFi Network",
+      "description": "Detect WiFi"
+    },
+    {
+      "step": 2,
+      "action": "Set Variable",
+      "name": "NetworkName",
+      "description": "Store network"
+    },
+    {
+      "step": 3,
+      "action": "If",
+      "condition": "Network Name equals 'Home'",
+      "description": "Home network"
+    },
+    {
+      "step": 4,
+      "action": "Set VPN",
+      "turn": "Off",
+      "description": "Disable VPN at home"
+    },
+    {
+      "step": 5,
+      "action": "Set Volume",
+      "to": "50%",
+      "description": "Normal volume"
+    },
+    {
+      "step": 6,
+      "action": "Set Brightness",
+      "to": "Auto",
+      "description": "Auto brightness"
+    },
+    {
+      "step": 7,
+      "action": "Set Low Power Mode",
+      "turn": "Off",
+      "description": "Disable low power"
+    },
+    {
+      "step": 8,
+      "action": "Run Shortcut",
+      "shortcut": "Home Arrival",
+      "description": "Run home automation"
+    },
+    {
+      "step": 9,
+      "action": "Show Notification",
+      "title": "🏠 Home Network",
+      "body": "Settings adjusted for home WiFi",
+      "description": "Notify user"
+    },
+    {
+      "step": 10,
+      "action": "Otherwise",
+      "description": "Other networks"
+    },
+    {
+      "step": 11,
+      "action": "If",
+      "condition": "Network Name contains 'Work' or 'Office'",
+      "description": "Work network"
+    },
+    {
+      "step": 12,
+      "action": "Set VPN",
+      "turn": "Off",
+      "description": "Disable VPN (trusted network)"
+    },
+    {
+      "step": 13,
+      "action": "Set Volume",
+      "to": "20%",
+      "description": "Low volume"
+    },
+    {
+      "step": 14,
+      "action": "Set Focus",
+      "focus": "Work",
+      "description": "Enable work focus"
+    },
+    {
+      "step": 15,
+      "action": "Set Bluetooth",
+      "turn": "On",
+      "description": "Enable BT for headphones"
+    },
+    {
+      "step": 16,
+      "action": "Open App",
+      "app": "Slack",
+      "description": "Open work apps"
+    },
+    {
+      "step": 17,
+      "action": "Show Notification",
+      "title": "💼 Work Network",
+      "body": "Work mode activated",
+      "description": "Notify user"
+    },
+    {
+      "step": 18,
+      "action": "Otherwise",
+      "description": "Public/Unknown WiFi"
+    },
+    {
+      "step": 19,
+      "action": "Show Alert",
+      "title": "⚠️ Public WiFi Detected",
+      "message": "Connect to VPN for security?",
+      "buttons": ["Yes", "No"],
+      "description": "Ask about VPN"
+    },
+    {
+      "step": 20,
+      "action": "If",
+      "condition": "Button equals Yes",
+      "description": "Enable VPN"
+    },
+    {
+      "step": 21,
+      "action": "Set VPN",
+      "turn": "On",
+      "description": "Enable VPN"
+    },
+    {
+      "step": 22,
+      "action": "Wait",
+      "time": "3 seconds",
+      "description": "Wait for connection"
+    },
+    {
+      "step": 23,
+      "action": "Show Notification",
+      "title": "🔒 VPN Enabled",
+      "body": "You're now protected on public WiFi",
+      "description": "Confirm VPN"
+    },
+    {
+      "step": 24,
+      "action": "End If",
+      "description": "End VPN check"
+    },
+    {
+      "step": 25,
+      "action": "Set Volume",
+      "to": "30%",
+      "description": "Moderate volume"
+    },
+    {
+      "step": 26,
+      "action": "Set Bluetooth",
+      "turn": "On",
+      "description": "Enable BT"
+    },
+    {
+      "step": 27,
+      "action": "Show Notification",
+      "title": "📡 Public WiFi",
+      "body": "Security settings adjusted for {Network Name}",
+      "description": "Notify user"
+    },
+    {
+      "step": 28,
+      "action": "End If",
+      "description": "End work check"
+    },
+    {
+      "step": 29,
+      "action": "End If",
+      "description": "End home check"
+    },
+    {
+      "step": 30,
+      "action": "Get File",
+      "path": "iCloud/Shortcuts/wifi-log.txt",
+      "error_if_not_found": false,
+      "description": "Load log"
+    },
+    {
+      "step": 31,
+      "action": "Get Current Date",
+      "description": "Get timestamp"
+    },
+    {
+      "step": 32,
+      "action": "Format Date",
+      "format": "yyyy-MM-dd HH:mm:ss",
+      "description": "Format time"
+    },
+    {
+      "step": 33,
+      "action": "Text",
+      "content": "{File Contents}\n{Formatted Date} - Connected to: {Network Name}",
+      "description": "Add log entry"
+    },
+    {
+      "step": 34,
+      "action": "Save File",
+      "path": "iCloud/Shortcuts/wifi-log.txt",
+      "overwrite": true,
+      "description": "Save log"
+    }
+  ],
+  "automation_setup": {
+    "trigger": "When WiFi connects to any network",
+    "run_immediately": true,
+    "ask_before_running": false,
+    "notify_when_run": false
+  },
+  "configuration": {
+    "networks": {
+      "home": "Update 'Home' to match your home WiFi name",
+      "work": "Update 'Work' or 'Office' to match work WiFi",
+      "trusted": "Add other trusted networks"
+    }
+  },
+  "usage": "Set up as automation to run when connecting to WiFi. Automatically adjusts device settings based on network.",
+  "tips": [
+    "Customize network names to match your WiFi",
+    "Add more networks with specific settings",
+    "Use with location triggers for double verification",
+    "Create different profiles for different locations"
+  ]
+}

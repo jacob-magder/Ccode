@@ -1,0 +1,102 @@
+{
+  "name": "Super Clipboard Manager",
+  "description": "Advanced clipboard manager that saves your last 20 clipboard items with timestamps and allows you to search and retrieve them",
+  "platform": ["iOS", "macOS"],
+  "category": "Productivity",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Get Clipboard",
+      "description": "Get current clipboard content"
+    },
+    {
+      "step": 2,
+      "action": "Get File",
+      "path": "iCloud/Shortcuts/clipboard-history.json",
+      "description": "Load existing clipboard history"
+    },
+    {
+      "step": 3,
+      "action": "Get Dictionary from Input",
+      "description": "Parse JSON file into dictionary"
+    },
+    {
+      "step": 4,
+      "action": "Set Variable",
+      "name": "ClipboardHistory",
+      "description": "Store the history"
+    },
+    {
+      "step": 5,
+      "action": "Get Current Date",
+      "description": "Get timestamp"
+    },
+    {
+      "step": 6,
+      "action": "Format Date",
+      "format": "Custom - yyyy-MM-dd HH:mm:ss",
+      "description": "Format timestamp"
+    },
+    {
+      "step": 7,
+      "action": "Dictionary",
+      "keys": {
+        "timestamp": "Formatted Date",
+        "content": "Clipboard",
+        "type": "Clipboard Content Type"
+      },
+      "description": "Create new entry"
+    },
+    {
+      "step": 8,
+      "action": "Add to Variable",
+      "variable": "ClipboardHistory",
+      "description": "Add to history array"
+    },
+    {
+      "step": 9,
+      "action": "Get Item from List",
+      "get": "Items in Range",
+      "start": 1,
+      "end": 20,
+      "description": "Keep only last 20 items"
+    },
+    {
+      "step": 10,
+      "action": "Get Dictionary Value",
+      "key": "All Keys",
+      "description": "Convert to JSON"
+    },
+    {
+      "step": 11,
+      "action": "Save File",
+      "path": "iCloud/Shortcuts/clipboard-history.json",
+      "overwrite": true,
+      "description": "Save updated history"
+    },
+    {
+      "step": 12,
+      "action": "Choose from List",
+      "prompt": "Select clipboard item to restore",
+      "description": "Display history with timestamps"
+    },
+    {
+      "step": 13,
+      "action": "Get Dictionary Value",
+      "key": "content",
+      "description": "Get selected content"
+    },
+    {
+      "step": 14,
+      "action": "Copy to Clipboard",
+      "description": "Restore to clipboard"
+    }
+  ],
+  "usage": "Run this shortcut anytime. It saves your clipboard history automatically and shows a menu to restore previous items.",
+  "tips": [
+    "Add to Home Screen for quick access",
+    "Create automation to run on app open/close",
+    "Customize the number of items to keep (change 20 to your preference)"
+  ]
+}

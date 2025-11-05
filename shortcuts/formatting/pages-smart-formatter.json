@@ -1,0 +1,233 @@
+{
+  "name": "Pages Smart Formatter",
+  "description": "Advanced text formatter for Pages app with multiple formatting styles, auto-citations, and document templates",
+  "platform": ["iOS", "macOS"],
+  "category": "Formatting",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Ask for Input",
+      "prompt": "Choose formatting style",
+      "type": "Menu",
+      "options": [
+        "Academic Paper (APA)",
+        "Business Report",
+        "Creative Writing",
+        "Technical Document",
+        "Meeting Minutes",
+        "Press Release",
+        "Custom Format"
+      ],
+      "description": "Select document type"
+    },
+    {
+      "step": 2,
+      "action": "Set Variable",
+      "name": "FormatStyle",
+      "value": "Input",
+      "description": "Store selection"
+    },
+    {
+      "step": 3,
+      "action": "Get Clipboard",
+      "description": "Get text to format"
+    },
+    {
+      "step": 4,
+      "action": "If",
+      "condition": "Format Style equals 'Academic Paper (APA)'",
+      "description": "APA formatting"
+    },
+    {
+      "step": 5,
+      "action": "Replace Text",
+      "find": "^(.+)$",
+      "replace": "$1",
+      "regex": true,
+      "description": "Process each line"
+    },
+    {
+      "step": 6,
+      "action": "Text",
+      "content": "Running Title: {Ask Each Time}\n\n\n\n{Title|Center, Bold, 14pt}\n\n{Author Name|Center, 12pt}\n{Institution|Center, 12pt, Italic}\n\n\n\nAbstract\n\n{Clipboard|12pt, Double-spaced}\n\n\n\nKeywords: {Ask Each Time}\n\n\n\n{Clipboard|12pt, Double-spaced, 1\" margins}\n\n\n\nReferences\n\n{Auto-format citations}",
+      "description": "Create APA template"
+    },
+    {
+      "step": 7,
+      "action": "Ask for Input",
+      "prompt": "Enter paper title",
+      "type": "Text",
+      "description": "Get title"
+    },
+    {
+      "step": 8,
+      "action": "Replace Text",
+      "find": "{Title}",
+      "replace": "Input",
+      "description": "Insert title"
+    },
+    {
+      "step": 9,
+      "action": "Ask for Input",
+      "prompt": "Enter author name",
+      "type": "Text",
+      "description": "Get author"
+    },
+    {
+      "step": 10,
+      "action": "Replace Text",
+      "find": "{Author Name}",
+      "replace": "Input",
+      "description": "Insert author"
+    },
+    {
+      "step": 11,
+      "action": "Otherwise",
+      "description": "Other formats"
+    },
+    {
+      "step": 12,
+      "action": "If",
+      "condition": "Format Style equals 'Business Report'",
+      "description": "Business formatting"
+    },
+    {
+      "step": 13,
+      "action": "Get Current Date",
+      "description": "Get today's date"
+    },
+    {
+      "step": 14,
+      "action": "Format Date",
+      "format": "MMMM d, yyyy",
+      "description": "Format date"
+    },
+    {
+      "step": 15,
+      "action": "Text",
+      "content": "{Company Logo Here}\n\n{Report Title|Bold, 18pt}\n{Subtitle|14pt, Italic}\n\nDate: {Formatted Date}\nPrepared by: {Ask Each Time}\nDepartment: {Ask Each Time}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nEXECUTIVE SUMMARY\n\n{Summary|Italic}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n{Clipboard|11pt, 1.15 spacing}\n\n\n\nKEY FINDINGS\n• {Auto-extract bullet points}\n\n\n\nRECOMMENDATIONS\n1. \n2. \n3. \n\n\n\nCONCLUSION\n\n{Summary paragraph}\n\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nConfidential - {Company Name}",
+      "description": "Business template"
+    },
+    {
+      "step": 16,
+      "action": "Replace Text",
+      "find": "{Formatted Date}",
+      "replace": "Formatted Date",
+      "description": "Insert date"
+    },
+    {
+      "step": 17,
+      "action": "Otherwise",
+      "description": "Creative Writing"
+    },
+    {
+      "step": 18,
+      "action": "If",
+      "condition": "Format Style equals 'Creative Writing'",
+      "description": "Creative formatting"
+    },
+    {
+      "step": 19,
+      "action": "Text",
+      "content": "{Story Title|Center, Bold, 16pt, Times New Roman}\n\nby {Author Name|Center, 12pt}\n\n\n\n\n{Clipboard|12pt, Times New Roman, Double-spaced, 1\" margins, First line indent 0.5\"}\n\n\n\n\n\nTHE END\n\n\n\nWord Count: {Calculate Words}\nGenre: {Ask Each Time}\nContact: {Author Email}",
+      "description": "Creative writing template"
+    },
+    {
+      "step": 20,
+      "action": "Count Words",
+      "input": "Clipboard",
+      "description": "Get word count"
+    },
+    {
+      "step": 21,
+      "action": "Replace Text",
+      "find": "{Calculate Words}",
+      "replace": "Word Count",
+      "description": "Insert count"
+    },
+    {
+      "step": 22,
+      "action": "Otherwise",
+      "description": "Technical Document"
+    },
+    {
+      "step": 23,
+      "action": "Text",
+      "content": "{Document Title|Bold, 16pt, Helvetica}\n{Version} | {Date}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nTABLE OF CONTENTS\n{Auto-generate from headings}\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n1. OVERVIEW\n\n{Clipboard|10pt, Monospace for code, 1.3 spacing}\n\n2. SPECIFICATIONS\n\n3. IMPLEMENTATION\n\n4. API REFERENCE\n\n5. TROUBLESHOOTING\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nLast Updated: {Current Date}",
+      "description": "Technical doc template"
+    },
+    {
+      "step": 24,
+      "action": "End If",
+      "description": "End format checks"
+    },
+    {
+      "step": 25,
+      "action": "End If",
+      "description": "End format checks"
+    },
+    {
+      "step": 26,
+      "action": "End If",
+      "description": "End format checks"
+    },
+    {
+      "step": 27,
+      "action": "Set Variable",
+      "name": "FormattedDocument",
+      "description": "Store result"
+    },
+    {
+      "step": 28,
+      "action": "Copy to Clipboard",
+      "input": "Formatted Document",
+      "description": "Copy result"
+    },
+    {
+      "step": 29,
+      "action": "Ask for Input",
+      "prompt": "Open in Pages?",
+      "type": "Menu",
+      "options": ["Yes", "No, just copy"],
+      "description": "Ask to open"
+    },
+    {
+      "step": 30,
+      "action": "If",
+      "condition": "Input equals Yes",
+      "description": "Open Pages"
+    },
+    {
+      "step": 31,
+      "action": "Open App",
+      "app": "Pages",
+      "description": "Launch Pages"
+    },
+    {
+      "step": 32,
+      "action": "Wait",
+      "time": "2 seconds",
+      "description": "Wait for app"
+    },
+    {
+      "step": 33,
+      "action": "Show Notification",
+      "title": "Document Ready",
+      "body": "Formatted text copied. Paste in Pages with Cmd+V",
+      "description": "Notify user"
+    },
+    {
+      "step": 34,
+      "action": "End If",
+      "description": "End"
+    }
+  ],
+  "usage": "Copy your text, run the shortcut, choose a format style, and the text will be professionally formatted for Pages.",
+  "tips": [
+    "Works with any text editor, not just Pages",
+    "Customize templates to match your organization's style guide",
+    "Add custom formatting styles in the menu",
+    "Combine with voice dictation for hands-free formatting"
+  ]
+}

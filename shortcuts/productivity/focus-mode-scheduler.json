@@ -1,0 +1,165 @@
+{
+  "name": "Focus Mode Scheduler",
+  "description": "Intelligently schedules Focus modes based on calendar events, location, and time of day. Auto-enables Do Not Disturb for meetings.",
+  "platform": ["iOS", "macOS"],
+  "category": "Productivity",
+  "complexity": "Advanced",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Get Current Location",
+      "description": "Check where you are"
+    },
+    {
+      "step": 2,
+      "action": "Find Calendar Events",
+      "filter": "Is in the next 30 minutes",
+      "description": "Check upcoming events"
+    },
+    {
+      "step": 3,
+      "action": "Count",
+      "input": "Calendar Events",
+      "description": "Check if any events exist"
+    },
+    {
+      "step": 4,
+      "action": "If",
+      "condition": "Count is greater than 0",
+      "description": "Has upcoming events"
+    },
+    {
+      "step": 5,
+      "action": "Get Details of Calendar Event",
+      "detail": ["Title", "Notes"],
+      "description": "Get event details"
+    },
+    {
+      "step": 6,
+      "action": "If",
+      "condition": "Event Title contains 'Deep Work' OR 'Focus'",
+      "description": "Check if focus session"
+    },
+    {
+      "step": 7,
+      "action": "Set Focus",
+      "focus": "Do Not Disturb",
+      "until": "Event Ends",
+      "description": "Enable DND for focus time"
+    },
+    {
+      "step": 8,
+      "action": "Show Notification",
+      "title": "Focus Mode Active",
+      "body": "Do Not Disturb enabled for {Event Title}",
+      "description": "Notify user"
+    },
+    {
+      "step": 9,
+      "action": "Otherwise",
+      "description": "Regular meeting"
+    },
+    {
+      "step": 10,
+      "action": "Set Focus",
+      "focus": "Work",
+      "until": "Event Ends",
+      "description": "Enable Work focus"
+    },
+    {
+      "step": 11,
+      "action": "End If",
+      "description": "End event type check"
+    },
+    {
+      "step": 12,
+      "action": "Otherwise",
+      "description": "No upcoming events"
+    },
+    {
+      "step": 13,
+      "action": "Get Current Date",
+      "description": "Check time of day"
+    },
+    {
+      "step": 14,
+      "action": "Format Date",
+      "format": "Custom - HH",
+      "description": "Get hour (24hr)"
+    },
+    {
+      "step": 15,
+      "action": "If",
+      "condition": "Hour is between 9 and 12",
+      "description": "Morning deep work"
+    },
+    {
+      "step": 16,
+      "action": "Set Focus",
+      "focus": "Do Not Disturb",
+      "duration": "2 hours",
+      "description": "Morning focus block"
+    },
+    {
+      "step": 17,
+      "action": "Show Notification",
+      "title": "Morning Focus Time",
+      "body": "DND enabled for 2 hours of deep work",
+      "description": "Notify user"
+    },
+    {
+      "step": 18,
+      "action": "Otherwise",
+      "description": "Other times"
+    },
+    {
+      "step": 19,
+      "action": "If",
+      "condition": "Current Location is 'Home'",
+      "description": "Check if at home"
+    },
+    {
+      "step": 20,
+      "action": "Set Focus",
+      "focus": "Personal",
+      "description": "Personal focus at home"
+    },
+    {
+      "step": 21,
+      "action": "Otherwise",
+      "description": "At work/other"
+    },
+    {
+      "step": 22,
+      "action": "Set Focus",
+      "focus": "Work",
+      "description": "Work focus"
+    },
+    {
+      "step": 23,
+      "action": "End If",
+      "description": "End location check"
+    },
+    {
+      "step": 24,
+      "action": "End If",
+      "description": "End time check"
+    },
+    {
+      "step": 25,
+      "action": "End If",
+      "description": "End event check"
+    }
+  ],
+  "automation_trigger": {
+    "type": "Time of Day",
+    "times": ["9:00 AM", "1:00 PM", "5:00 PM"],
+    "description": "Run automatically at key times"
+  },
+  "usage": "Set up as automation to run throughout the day. Automatically manages your Focus modes based on context.",
+  "tips": [
+    "Customize focus modes to match your preferences",
+    "Add location-based triggers (Office, Home, Gym)",
+    "Combine with 'Arriving/Leaving Location' automations"
+  ]
+}
